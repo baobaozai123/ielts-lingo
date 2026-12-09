@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "IELTS Lingo - 雅思阅读划词助手",
+  "version": "1.0.0",
+  "description": "结合上下文解析雅思阅读单词同义替换与长难句主干，支持流式输出与生词本导出。",
+  "permissions": [ "storage" ],
+  "host_permissions": [ "<all_urls>" ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开 IELTS Lingo 设置与生词本"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [ "<all_urls>" ],
+      "js": [ "content.js" ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}

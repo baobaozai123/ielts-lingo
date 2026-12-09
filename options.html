@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <title>IELTS Lingo - 设置与生词本</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 36px 20px;
+            background: #FAF6F0;
+            color: #2C2A29;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin: 0 0 6px;
+        }
+
+        .subtitle {
+            color: #7A726A;
+            font-size: 13.5px;
+            margin-bottom: 24px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #EFE8DE;
+            color: #5C554E;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+            .tab-btn.active {
+                background: #2C2A29;
+                color: #FFFDF9;
+                font-weight: 500;
+            }
+
+        .panel {
+            display: none;
+            background: #FFFDF9;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(44,42,41,0.06);
+        }
+
+            .panel.active {
+                display: block;
+            }
+
+        label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin: 14px 0 6px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #7A726A;
+            margin-top: 5px;
+        }
+
+            .hint a {
+                color: #8C5A3C;
+                text-decoration: none;
+            }
+
+                .hint a:hover {
+                    text-decoration: underline;
+                }
+
+        input, select, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1px solid #E2D9CD;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #FFF;
+            color: #2C2A29;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 190px;
+            line-height: 1.6;
+            resize: vertical;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 9px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #2C2A29;
+            color: #FFF;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+            .btn:hover {
+                background: #43403D;
+            }
+
+        .btn-secondary {
+            background: #EFE8DE;
+            color: #2C2A29;
+        }
+
+            .btn-secondary:hover {
+                background: #E4DACD;
+            }
+
+        .status {
+            font-size: 13px;
+            margin-left: 6px;
+        }
+
+            .status.ok {
+                color: #2E7D32;
+            }
+
+            .status.err {
+                color: #C0392B;
+            }
+
+            .status.info {
+                color: #8C5A3C;
+            }
+
+        .note-item {
+            padding: 16px;
+            background: #FAF6F0;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .note-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .note-word {
+            font-weight: 600;
+            font-size: 15px;
+            color: #8C5A3C;
+        }
+
+        .note-meta {
+            font-size: 12px;
+            color: #8A8178;
+        }
+
+        .note-content {
+            white-space: pre-wrap;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        .del-btn {
+            border: none;
+            background: transparent;
+            color: #B91C1C;
+            cursor: pointer;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>IELTS Lingo 雅思阅读划词助手</h1>
+        <div class="subtitle">所有 API Key、配置与生词本仅保存在当前浏览器本地，支持自由切换模型服务商。</div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="settings">⚙️ API 与 Prompt 设置</button>
+            <button class="tab-btn" data-tab="notebook">📚 雅思生词本</button>
+        </div>
+
+        <!-- 设置面板 -->
+        <div id="settings" class="panel active">
+            <label for="provider">选择 AI 服务商（一键填充接口）</label>
+            <select id="provider">
+                <option value="gemini">Google Gemini（免费额度推荐）</option>
+                <option value="deepseek">DeepSeek（国内直连、便宜好用）</option>
+                <option value="qwen">阿里云通义千问 Qwen（国内直连）</option>
+                <option value="kimi">月之暗面 Kimi（国内直连）</option>
+                <option value="siliconflow">硅基流动 SiliconFlow（多开源模型）</option>
+                <option value="openai">OpenAI (GPT)</option>
+                <option value="custom">自定义（任意 OpenAI 兼容接口 / 中转站）</option>
+            </select>
+            <div id="providerHint" class="hint"></div>
+
+            <label for="apiKey">API Key</label>
+            <input id="apiKey" type="password" placeholder="粘贴对应平台的 API Key..." />
+
+            <label for="baseUrl">API Base URL</label>
+            <input id="baseUrl" type="text" placeholder="https://..." />
+
+            <label for="model">模型名称（可手动改成该平台其他模型）</label>
+            <input id="model" type="text" placeholder="例如 gemini-2.5-flash / deepseek-chat" />
+
+            <label for="systemPrompt">System Prompt（可随时按需 DIY 修改）</label>
+            <textarea id="systemPrompt"></textarea>
+
+            <div class="row">
+                <button id="saveBtn" class="btn">保存配置</button>
+                <button id="testBtn" class="btn btn-secondary">测试连接</button>
+                <button id="resetBtn" class="btn btn-secondary">恢复默认 Prompt</button>
+                <span id="status" class="status"></span>
+            </div>
+        </div>
+
+        <!-- 生词本面板 -->
+        <div id="notebook" class="panel">
+            <div class="row" style="margin-top: 0; margin-bottom: 16px;">
+                <button id="exportBtn" class="btn">⬇️ 导出为 Markdown (.md)</button>
+                <button id="clearBtn" class="btn btn-secondary">清空生词本</button>
+            </div>
+            <div id="notesList"></div>
+        </div>
+    </div>
+    <script src="options.js"></script>
+</body>
+</html>
